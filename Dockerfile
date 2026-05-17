@@ -6,6 +6,6 @@ RUN apt-get update && apt-get install -y git
 
 USER frappe
 
-COPY apps.json /opt/frappe/apps.json
+WORKDIR /home/frappe/frappe-bench
 
-RUN bench get-app hrms --branch version-15
+RUN bench get-app --resolve-deps hrms --branch version-15
